@@ -1,29 +1,29 @@
-# **Attribute Modification Overview** 📊
+# **属性修改概述** 📊
 
-> The **Entity Attribute Modification Event** in EntityJS allows you to customize various entity attributes like health, speed, and damage. This gives you fine-grained control over entity behavior and gameplay mechanics by modifying existing attributes or adding new ones.
+> EntityJS中的 **实体属性修改事件** 允许你自定义实体的生命值、伤害等属性.通过修改现有属性或添加新属性，可以对实体行为和游戏机制进行更精细的控制.
 
 ---
 
-## Key Features 🌟
+## 主要特点 🌟
 
 <table>
   <tr>
-    <td><strong>🔧 Attribute Modification</strong></td>
-    <td>Adjust key attributes like health, damage, and speed to match your gameplay needs.</td>
+    <td><strong>🔧 属性修改</strong></td>
+    <td>可以调整生命值、伤害和速度相关的属性,以满足需要.</td>
   </tr>
   <tr>
-    <td><strong>🔄 Compatibility</strong></td>
-    <td>Works with both vanilla Minecraft mobs and custom entities created using EntityJS.</td>
+    <td><strong>🔄 兼容性</strong></td>
+    <td>同时适用于原版生物和EntityJS创建的自定义实体</td>
   </tr>
   <tr>
     <td><strong>🛠️ Debugging & Inspection</strong></td>
-    <td>Inspect entity attributes, view their default values, and make adjustments accordingly.</td>
+    <td>检查实体属性,查看其默认值,并相应地进行调整.</td>
   </tr>
 </table>
 
 ---
 
-## Attribute Script Example 📜
+## 属性脚本例 📜
 
 ```javascript
 //attributes Startup Script
@@ -35,7 +35,7 @@ EntityJSEvents.attributes(event => {
      * 悦灵的最大生命值
      */
     event.modify('minecraft:allay', attribute => {
-        //Overwrite an allay's max health attribute setting it to 30.
+        //覆写悦灵的最大生命值,设置为30
         attribute.add("minecraft:generic.max_health", 30)
     })
     //你可以通过下述代码输出实体可能已经具有的属性

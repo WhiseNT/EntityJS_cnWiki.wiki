@@ -891,86 +891,86 @@ StartupEvents.registry('entity_type', event => {
 	})
         .createNavigation(context => {
             const { entity, level } = context
-            // Use the new EntityJSUtils binding to create different path navigations
-            // Returning WallClimberNavigation here will allow the entity to path-find up walls like spiders
-            return EntityJSUtils.createWallClimberNavigation(entity, level) // Return some path navigation
+            //使用新的EntityJSUtils绑定创建不同的路径导航.
+            //在此处返回WallClimberNavigation 将允许实体像蜘蛛一样寻路.
+            return EntityJSUtils.createWallClimberNavigation(entity, level) // 返回一些寻路的特征
         })
         .render(context => {
-            // Define core logic to render the entity (recommended to use .scaleModelForRender instead)
+            // 定义渲染实体的核心逻辑(建议改用.scaleModelForRender)
             if (context.entity.isBaby()) {
-                return context.poseStack.scale(0.5, 0.5, 0.5); // Scale down if the entity is a baby
+                return context.poseStack.scale(0.5, 0.5, 0.5); // 如果实体是baby,则会按照比例缩小.
             }
-            return context.poseStack; // Otherwise, keep the default pose stack
+            return context.poseStack; // 定义渲染实体的逻辑,而不改变核心逻辑,如hitbox渲染.
         })
         .scaleModelForRender(context => {
-            // Define logic to render the entity without changing core logic such as hitbox rendering
+            // 定义渲染实体的逻辑,而不改变核心逻辑,如hitbox渲染.
             const { entity, widthScale, heightScale, poseStack, model, isReRender, partialTick, packedLight, packedOverlay } = context
             if (entity.hurtTime > 0) {
                 poseStack.scale(0.5, 0.5, 0.5)
             }
         })
         .jumpBoostPower(entity => {
-            //Sets the jump boost power for the entity when they have the jump boost effect applied
-            //Mimic vanilla logic with resistance instead of jump boost
+            //当实体获得跳跃提升效果时,设置实体的跳跃增强能力.
+            //模仿原版的逻辑,使用抗性提升来代替跳跃提升
             return entity.hasEffect("minecraft:resistance") ? (0.1 * (entity.getEffect("minecraft:resistance").getAmplifier() + 1)) : 0.0;
         })
         .setBlockJumpFactor(entity => {
-            // Sets block jump factor returning a float value
+            // 设置实体的方块跳跃因子,返回一个浮点数
             if (entity.age > 2000) {
-                return 1.3; // Increase jump factor when the entity is old enough
+                return 1.3; /// 当实体的年龄足够大时,增加其跳跃因子
             }
-            return 1; // Default jump factor
+            return 1; // 默认的跳跃因子
         })
         .setMaxFallDistance(entity => {
-            // Define custom logic to determine the maximum fall distance before taking damage
+            // 定义自定义逻辑,以确定实体的无伤下落距离.
             // Use information about the LivingEntity provided by the context
             if (entity.isOnFire()) {
-                return 1; // Reduced fall distance when entity is on fire
+                return 1; // 实体着火时,下降的距离会减少.
             }
-            return 3; // Default fall distance
+            return 3; // 默认的无伤下落距离.
         })
         .myRidingOffset(entity => {
-            // Use the provided context about the entity to determine the riding offset of the passengers
+            // 使用提供的有关实体的context来确定作为passebfer的乘骑偏移坐标
             if (!entity.isBaby()) {
-                return 7; // Increased riding offset when the entity is not a baby
+                return 7; // 当实体不是baby时,增加乘骑偏移
             }
-            return 5; // Default riding offset
+            return 5; // 默认的乘骑偏移
         })
         .animationResource(entity => {
-            // Return different animation resources based on the entity's state
+            // 根据实体的状态返回不同的动画资源
             // Use information about the LivingEntity provided by the context.
             if (entity.hurtTime > 0) {
-                return // Return some animation path when entity is hurt
+                return // 当实体受伤时返回一些动画路径
             } else {
-                return "kubejs:animations/entity/wyrm.animation.json"; // Return Wyrm animation otherwise
+                return "kubejs:animations/entity/wyrm.animation.json";  // 否则返回wyrm动画
             }
         })
         .blockSpeedFactor(entity => {
-            // Define logic to calculate and return the block speed factor for the entity
+            // 定义逻辑以计算并且返回实体的方块运动速度因子
             // Use information about the LivingEntity provided by the context.
             const age = entity.age;
-            const maxAge = 5000; // Assuming the maximum age is 5000
+            const maxAge = 5000; // 假设最大的年龄为5000
 
-            // Custom logic to calculate block speed factor based on entity's age
-            const factor = age < maxAge ? 1.0 : 0.5; // Reduce speed factor for older entities
+            // 自定义实体的方块运动速度因子基于实体的年龄的逻辑
+            const factor = age < maxAge ? 1.0 : 0.5; // 年龄更大的实体速度更慢
             return factor;
         })
         .calculateFallDamage(context => {
-            // Define logic to calculate and return the fall damage for the entity
+            // 定义计算实体下落伤害的逻辑并返回坠落伤害
             // Use information about the CalculateFallDamageContext provided by the context.
             const fallHeight = context.fallHeight;
             const damageMultiplier = context.damageMultiplier;
             const entity = context.entity;
 
-            // Custom logic to calculate fall damage based on fall height and multiplier
+            // 自定义基于坠落高度和乘数计算坠落伤害的逻辑
             const calculatedDamage = Math.floor(fallHeight * damageMultiplier);
             return calculatedDamage;
         })
         .canAddPassenger(context => {
-            // Define custom logic to determine if a passenger can be added to the entity
+            // 定义自定义逻辑以确定是否可以将passenger添加到实体中
             // Use information about the PassengerEntityContext provided by the context.
-            // For example, check if the entity is not already carrying too many passengers.
-            const maxPassengers = 4; // Assuming a maximum of 4 passengers
+            // 例如实体是否已经有太多的passenger正在乘骑.
+            const maxPassengers = 4; // 假设最大的passenger数量为4
             return context.entity.getPassengers().size() < maxPassengers;
         })
         .isAlliedTo(context => {
@@ -978,25 +978,25 @@ StartupEvents.registry('entity_type', event => {
             return target.type == 'minecraft:blaze'
         })
         .canAttack(context => {
-            // Define conditions to check if the entity can attack the targetEntity
+            // 定义条件以检查实体是否可以攻击targetEntity
             // Use information about the LivingEntity provided by the context.
-            // For example, check if the targetEntity is not the same as the entity itself.
+            // 例如，检查targetEntity是否与实体本身不同.
             return context.target.type !== context.entity.type;
         })
         .canAttackType(context => {
-            // Define conditions to check if the entity can attack the specified entity type
+            // 定义条件以检查实体是否可以攻击指定的实体类型
             // Use information about the EntityTypeEntityContext provided by the context.
-            // For example, check if the entity type of the target matches a specific type.
+            // 例如:检查目标的实体类型是否为特定类型.
             const targetType = context.targetType.category.friendly;
-            // Assuming we want the entity to attack only friendly mobs
+            // 假设我们希望实体只攻击友好的mob.
             return targetType;
         })
         .canBeAffected(context => {
-            // Define conditions to check if the entity can be affected by the effect
+            // 定义条件以检查实体是否会受到影响.
             // Use information about the OnEffectContext provided by the context.
-            // For example, check if the entity is not already affected by a specific effect.
+            // 例如，检查实体是否尚未受到特定效果的影响.
             const effect = context.effect;
-            // Assuming we want the entity to be affected only if it doesn't have the same effect already
+            //假设我们只希望实体在没有相同效果的情况下受到影响.
             return !context.entity.hasEffect(effect.getEffect());
         })
         .canChangeDimensions(entity => {
@@ -1006,95 +1006,94 @@ StartupEvents.registry('entity_type', event => {
             return entity.tags.contains("dimension_changer");
         })
         .canDisableShield(entity => {
-            // Define the conditions to check if the entity can disable its shield
+            // 定义实体是否可以破盾.
             // Use information about the LivingEntity provided by the context.
-            return entity.mainHandItem.id == 'minecraft:diamond_sword'; // Disable shield if the entity is wielding a diamond sword.
+            return entity.mainHandItem.id == 'minecraft:diamond_sword'; // 如果实体正在使用钻石剑攻击,能够破盾.
         })
         .canFireProjectileWeaponPredicate(context => {
-            // Custom logic to determine whether the entity can fire a projectile weapon
+            // 自定义实体可以发射弹射物的逻辑
             // Access information about the entity and the projectile weapon using the provided context.
             return context.projectileWeapon.id == 'minecraft:bow';
         })
         .canFreeze(entity => {
-            // Define conditions for the entity to be able to freeze
-            // For example, allow freezing only if the entity is in water.
+            // 定义实体可以被冻结的条件
+            // 例如,只有在水中时实体可以被冻结
             return entity.inWater;
         })
         .canHoldItem(context => {
-            // Custom logic to determine whether the entity can hold an item based on the provided context.
-            // For example, allow holding an item only if the entity is not a baby.
+            // 自定义实体是否可以保存物品的逻辑,基于提供的context
+            // 例如,只有实体不是baby时才荀彧持有物品.
             return !context.entity.isBaby();
         })
         .canBreed(entity => {
-            // Custom logic to determine if the entity can breed
+            // 自定义逻辑,用于确定实体是否可以繁殖
             // Use information about the LivingEntity provided by the context.
-            // For example, check if the entity has reached maturity.
+            // 例如,检测实体是否已经成熟
             const baby = entity.isBaby();
-            // Assuming we want the entity to be able to breed only if it's an adult
+            // 假设我们希望实体只有在成年后才能繁殖
             return baby;
         })
         .canMate(context => {
-            // Custom logic to determine if the entity can mate
-            // For example, allow mating only if both animals are in the same biome.
+            // 确定实体是否可以配对的自定义逻辑
+            // 例如,只有当两种动物都在同一生物群落中时,才允许交配.
             let blockpos1 = context.animal.block.pos
             let blockpos2 = context.otherAnimal.block.pos
-            return context.animal.getLevel().getBiome(blockpos1) === context.otherAnimal.getLevel().getBiome(blockpos2);
+            return context.animal.level.getBiome(blockpos1) === context.otherAnimal.level.getBiome(blockpos2);
         })
         .canPickUpLoot(entity => {
-            // Custom logic to determine whether the entity can pick up loot based on the provided mob.
-            // Allow loot pickup during nighttime.
+            // 自定义实体拾取mob战利品的逻辑
+            // 允许在夜晚拾取战利品
 
-            return !entity.getLevel().isDay(); // Only allow loot pickup during nighttime
+            return !entity.level.isDay(); // 只允许在夜晚拾取战利品
         })
         .canStandOnFluid(context => {
-            // Define conditions for the entity to be able to stand on a fluid
+            // 定义实体可以站在流体上的条件
             // Use information about the EntityFluidStateContext provided by the context.
-            // Allow standing on water.
+            // 允许站在水面上
             let fluid = Fluid.of("minecraft:water").fluid.fluidType
             return context.fluidState.fluidType == fluid
         })
         .canTakeItem(context => {
-            // Define conditions for the entity to be able to take an item
+            // 定义实体允许拾取物品的条件
             // Use information about the EntityItemLevelContext provided by the context.
-            // Allow taking items only if the living entity is not null and the item stack is not empty.
+            // 只有在实体非空且物品栏非空的情况下才允许拾取物品.
             return context.entity !== null && !context.itemStack.isEmpty();
         })
         .dampensVibrations(entity => {
-            // Determine whether the living entity dampens vibrations
-            // Return true if the entity dampens vibrations, false otherwise
-            // For example, return true if the entity has no gravity.
+            // 定义实体是否能够抑制振动
+            // 如果能则返回true,否则返回false
+            // 例如当实体没有重力时,返回true
             return entity.isNoGravity();
         })
         .experienceReward(killedEntity => {
-            // Define logic to calculate and return the experience reward for the killedEntity
+            // 定义逻辑以计算并返回被杀死实体的经验奖励
             // Use information about the LivingEntity provided by the context.
-            // For example, return 5 times the armor cover percentage of the entity.
+            // 例如返回实体护甲覆盖率的5倍经验
             const armorCoverPercentage = killedEntity.armorCoverPercentage + 1;
             return armorCoverPercentage * 5;
         })
         .hasLineOfSight(context => {
-            // Check if the target entity is within the same level
-            if (context.targetEntity.getLevel() !== context.entity.getLevel()) {
+            // 检查目标实体是否在同一个世界中
+            if (context.targetEntity.level !== context.entity.level) {
                 return false;
             }
-            // Get the positions of the entities
-            // In 1.20.1+ this is Vec3d instead of Vec3
-            const entityPos = new Vec3d(context.entity.getX(), context.entity.getEyeY(), context.entity.getZ());
-            const targetPos = new Vec3d(context.targetEntity.getX(), context.targetEntity.getEyeY(), context.targetEntity.getZ());
-            // Calculate the distance between the two entities
+            // 获取实体的位置
+            const entityPos = new Vec3(context.entity.getX(), context.entity.getEyeY(), context.entity.getZ());
+            const targetPos = new Vec3(context.targetEntity.getX(), context.targetEntity.getEyeY(), context.targetEntity.getZ());
+            // 计算实体之间的距离
             const distance = entityPos.distanceTo(targetPos);
-            // Check if the target entity is within a reasonable range
+            // 检查目标实体是否在合理的范围内
             if (distance > 128.0) {
                 return false;
             }
-            // Allow the entity to "see through" blocks by not implimenting ClipContext as done in LivingEntity Class.
+            // 允许实体穿透方块看实体,而不是像LivingEntity类中那样实现ClipContext
             return true;
         })
         .setHurtSound(context => {
-            // Custom logic to determine the hurt sound for the entity
+            // 自定义实体的受伤声音
             // You can use information from the HurtContext to customize the sound based on the context
             const { entity, damageSource } = context;
-            // Determine the hurt sound based on the type of damage source
+            // 根据伤害类型确定受伤声音
             switch (damageSource.getType()) {
                 case "fire":
                     return "minecraft:entity.generic.burn";
@@ -1109,41 +1108,41 @@ StartupEvents.registry('entity_type', event => {
             }
         })
         .invertedHealAndHarm(entity => {
-            //Used by undead mobs to invert potion effects such as Instant Health & Instant Damage
+            //亡灵生物用它来反转药水效果,例如瞬间恢复=瞬间伤害
             const blockAboveHasSky = entity.block.down.canSeeSky;
             return blockAboveHasSky; // Return true if the block below has sky visibility
         })
         .isAffectedByFluids(entity => {
-            // Define logic to determine whether the entity is affected by fluids
-            // For example, check if the entity is swimming or flying
+            // 定义实体是否受到流体影响
+            // 例如:检查实体是在游泳还是飞行
             return entity.isSwimming() || entity.isFallFlying();
         })
         .isAffectedByPotions(entity => {
-            // Define conditions to check if the entity is affected by potions
-            // For example, check if the entity has any active potion effects
+            //定义实体是否受到药水效果影响
+            // 例如,检查实体是否拥有药水效果
             return entity.getActiveEffects().size() > 0;
         })
         .isAttackable(entity => {
-            // Define conditions to check if the entity is attackable
-            // For example, check if the entity is not invulnerable
+            // 定义实体是否可攻击
+            // 例如,检查实体是否无法被攻击.
             return !entity.isInvulnerable();
         })
         .isCurrentlyGlowing(entity => {
-            // Define the conditions to check if the entity is currently glowing
-            // For example, check if the entity has a regeneration or glowing effect applied
+            // 定义条件以检查实体是否在发光
+            // 例如,检查实体是否被应用了生命恢复效果或者发光效果
             return entity.hasEffect("minecraft:regeneration") || entity.hasEffect("minecraft:glowing");
         })
         .isFlapping(entity => {
-            // Mimics the Ender Dragon's Flapping Behavior
-            // Define logic to determine whether the entity is currently flapping
-            const flapTime = entity.flapTime; // Current flap time
-            const oFlapTime = entity.oFlapTime; // Previous flap time
+            // 模仿末影龙扇翅膀的行为
+            // 定义逻辑来检查实体是否在扇翅膀
+            const flapTime = entity.flapTime; // 当前扇翅时间
+            const oFlapTime = entity.oFlapTime; // 上次扇翅时间
 
-            // Calculate cosine values for the current and previous flap times
+            // 计算上次时间和这次时间的余弦值
             const f = Math.cos(flapTime * 6.2831855);
             const f1 = Math.cos(oFlapTime * 6.2831855);
 
-            // Check if the entity is flapping based on cosine values
+            // 检查实体是否根据余弦值摆动
             return f1 <= -0.3 && f >= -0.3;
         })
 	.tamableFoodPredicate(context => {

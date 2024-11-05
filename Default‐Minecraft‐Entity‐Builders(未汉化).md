@@ -1,58 +1,58 @@
-# **Entity Builders Overview** 🏗️
+# **实体构建器概述** 🏗️
 
-> These builders for various Minecraft mobs provide flexibility in enabling or disabling built-in goals and behaviors, allowing you to customize the behavior of entities in your world.
+> 这些用于各种Minecraft Mob的构建器在启用或禁用内置目标和行为方面提供了灵活性,允许您自定义世界中实体的行为
 
 ---
 
-## Entity Registration Example 📜
+## 实体注册案例 📜
 
-> The script below demonstrates how to register custom entities based on existing Minecraft mobs. While models/textures are not included, you can use the Blockbench CEM Entity Plugin for those.
+> 下面的脚本展示了如何基于现有的Minecraft Mob来注册自定义实体.虽然模型和材质未包含在内,但你可以使用Blockbench的CEM Entity插件来处理.
 
 ```js
-// Entity Registration Example
+// 实体注册例
 StartupEvents.registry('entity_type', event => {
-    event.create('custom_zombie', 'minecraft:zombie') // Basic Zombie Entity
-    event.create('custom_allay', 'minecraft:allay') // Basic AllayEntity
-    event.create('custom_axolotl', 'minecraft:axolotl') // Basic Axolotl Entity
-    event.create('custom_bat', 'minecraft:bat') // Basic Bat Entity
-    event.create('custom_bee', 'minecraft:bee') // Basic Bee Entity
-    event.create('custom_blaze', 'minecraft:blaze') // Basic Blaze Entity
-    event.create('custom_boat', 'minecraft:boat') // Basic Boat Entity
-    event.create('custom_cat', 'minecraft:cat') // Basic Cat Entity
-    event.create('custom_camel', 'minecraft:camel') // Basic Camel Entity (1.20.1+)
-    event.create('custom_chicken', 'minecraft:chicken') // Basic Chicken Entity
-    event.create('custom_cow', 'minecraft:cow') // Basic Cow Entity
-    event.create('custom_creeper', 'minecraft:creeper') // Basic Creeper Entity
-    event.create('custom_dolphin', 'minecraft:dolphin') // Basic Dolphin Entity
-    event.create('custom_donkey', 'minecraft:donkey') // Basic Donkey Entity
-    event.create('custom_enderman', 'minecraft:enderman') // Basic Enderman Entity
-    event.create('custom_evoker', 'minecraft:evoker') // Basic Evoker Entity
-    event.create('custom_ghast', 'minecraft:ghast') // Basic Ghast Entity
-    event.create('custom_goat', 'minecraft:goat') // Basic Goat Entity
-    event.create('custom_guardian', 'minecraft:guardian') // Basic Guardian Entity
-    event.create('custom_horse', 'minecraft:horse') // Basic Horse Entity
-    event.create('custom_illusioner', 'minecraft:illusioner') // Basic Illusioner Entity
-    event.create('custom_iron_golem', 'minecraft:iron_golem') // Basic Iron Golem Entity
-    event.create('custom_panda', 'minecraft:panda') // Basic Panda Entity
-    event.create('custom_parrot', 'minecraft:parrot') // Basic Parrot Entity
-    event.create('custom_eye_of_ender', 'minecraft:eye_of_ender') // Basic Eye of Ender Entity
-    event.create('custom_wither', 'minecraft:wither') // Basic Wither Entity
-    event.create('custom_piglin', 'minecraft:piglin') // Basic Piglin Entity
-    event.create("custom_slime", "minecraft:slime") // Basic Slime Entity
-    event.create("custom_skeleton", "minecraft:skeleton") // Basic Skeleton Entity
-    event.create("custom_wolf", "minecraft:wolf") // Basic Wolf Entity
-    event.create("custom_trident", "minecraft:trident") // Basic ThrownTrident Entity
+    event.create('custom_zombie', 'minecraft:zombie') // 基本的 Zombie 实体
+    event.create('custom_allay', 'minecraft:allay') // 基本的 Allay 实体
+    event.create('custom_axolotl', 'minecraft:axolotl') // 基本的 Axolotl 实体
+    event.create('custom_bat', 'minecraft:bat') // 基本的 Bat 实体
+    event.create('custom_bee', 'minecraft:bee') // 基本的 Bee 实体
+    event.create('custom_blaze', 'minecraft:blaze') // 基本的 Blaze 实体
+    event.create('custom_boat', 'minecraft:boat') // 基本的 Boat 实体
+    event.create('custom_cat', 'minecraft:cat') // 基本的 Cat 实体
+    event.create('custom_camel', 'minecraft:camel') // 基本的 Camel 实体 (1.20.1+)
+    event.create('custom_chicken', 'minecraft:chicken') // 基本的 Chicken 实体
+    event.create('custom_cow', 'minecraft:cow') // 基本的 Cow 实体
+    event.create('custom_creeper', 'minecraft:creeper') // 基本的 Creeper 实体
+    event.create('custom_dolphin', 'minecraft:dolphin') // 基本的 Dolphin 实体
+    event.create('custom_donkey', 'minecraft:donkey') // 基本的 Donkey 实体
+    event.create('custom_enderman', 'minecraft:enderman') // 基本的 Enderman 实体
+    event.create('custom_evoker', 'minecraft:evoker') // 基本的 Evoker 实体
+    event.create('custom_ghast', 'minecraft:ghast') // 基本的 Ghast 实体
+    event.create('custom_goat', 'minecraft:goat') // 基本的 Goat 实体
+    event.create('custom_guardian', 'minecraft:guardian') // 基本的 Guardian 实体
+    event.create('custom_horse', 'minecraft:horse') // 基本的 Horse 实体
+    event.create('custom_illusioner', 'minecraft:illusioner') // 基本的 Illusioner 实体
+    event.create('custom_iron_golem', 'minecraft:iron_golem') // 基本的 Iron Golem 实体
+    event.create('custom_panda', 'minecraft:panda') // 基本的 Panda 实体
+    event.create('custom_parrot', 'minecraft:parrot') // 基本的 Parrot 实体
+    event.create('custom_eye_of_ender', 'minecraft:eye_of_ender') // 基本的 Eye of Ender 实体
+    event.create('custom_wither', 'minecraft:wither') // 基本的 Wither 实体
+    event.create('custom_piglin', 'minecraft:piglin') // 基本的 Piglin 实体
+    event.create("custom_slime", "minecraft:slime") // 基本的 Slime 实体
+    event.create("custom_skeleton", "minecraft:skeleton") // 基本的 Skeleton 实体
+    event.create("custom_wolf", "minecraft:wolf") // 基本的 Wolf 实体
+    event.create("custom_trident", "minecraft:trident") // 基本的 ThrownTrident 实体
 })
 ```
 
 ---
 
-## Enabling/Disabling Default Entity Goals ⚙️
+## 启用/禁用默认的实体Goal ⚙️
 
-> When registering entities, you have the option to enable or disable their default goals and behaviors. By default, goals are enabled, but for more custom behavior, you can disable them using `.defaultGoals(false)` or `.defaultBehaviourGoals(false)`.
+> 在注册实体时,你可以选择启用或禁用它们的默认目标和行为.默认情况下,目标是启用的,但如果需要更自定义的行为,你可以使用`.defaultGoals(false)`或`.defaultBehaviourGoals(false)`来禁用它们.
 
 ```js
-// Disabling Default Entity Goals and Behaviors
+// 禁用默认的实体Goal和行为
 StartupEvents.registry('entity_type', event => {
     event.create('custom_zombie', 'minecraft:zombie')
         .defaultBehaviourGoals(false)

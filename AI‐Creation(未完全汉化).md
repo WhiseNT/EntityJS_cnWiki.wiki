@@ -4,7 +4,7 @@
 
 ---
 
-## Key Events 🔑
+## 核心事件 🔑
 
 <table>
   <tr>
@@ -27,7 +27,7 @@
 
 ---
 
-## Add Goal Selectors 🎯
+## 添加 Goal 选择器 🎯
 
 > 这个脚本使你移除了 "wyrm" 原先的Goal并定义 了自定义的Goal.
 
@@ -73,7 +73,7 @@ EntityJSEvents.addGoalSelectors('kubejs:wyrm', e => {
 
 ---
 
-## Add Goals 🛠️
+## 添加 Goal 🛠️
 
 > 此脚本向"wyrm"实体添加了新的Goal和对目标的行为.
 
@@ -99,7 +99,7 @@ EntityJSEvents.addGoals("kubejs:wyrm", event => {
 
 ---
 
-## Build Brain 🧠
+## 构建 Brain 🧠
 
 > 此脚本为"wyrm"实体构建了逻辑策略逻辑,定义其行为.
 
@@ -128,7 +128,7 @@ EntityJSEvents.buildBrain('kubejs:wyrm', event => {
 
 ---
 
-## Build Brain Provider 🧩
+## 构建 Brain 提供者 🧩
 
 > 此脚本通过添加记忆和传感器来定义"wyrm"实体的感知和记忆逻辑.
 

@@ -1,6 +1,6 @@
 # **Entity Spawning Control (FORGE ONLY)** 🌱
 
-> **EntityJS** provides powerful tools for controlling entity spawning in Minecraft. Using the `spawnPlacement` feature, you can define precise conditions for entity spawns, while the `biomeSpawns` event allows for easy additions or removals of biome spawns without needing predicates.
+> **EntityJS** 为Minecraft的生物生成提供了一个强力的工具. 使用 `spawnPlacement` 特性, 你可以定义生物生成的条件, 而`biomeSpawns`事件允许在不需要谓词的情况下轻松地添加或者删除在生物群系的生成.
 
 ---
 
@@ -8,15 +8,15 @@
 
 <table>
   <tr>
-    <td><strong>🌍 Spawn Conditions</strong></td>
+    <td><strong>🌍 生成条件</strong></td>
     <td>定义生成条件,例如生物群系、光照等级、一天中的时间以及与特定区块的距离</td>
   </tr>
   <tr>
-    <td><strong>🔄 Spawn Rates</strong></td>
+    <td><strong>🔄 生成率</strong></td>
     <td>根据具体情况设置实体生成的频率以控制实体密度.</td>
   </tr>
   <tr>
-    <td><strong>📍 Spawn Locations</strong></td>
+    <td><strong>📍 生成位置</strong></td>
     <td>指定实体可以生成的位置,包括生物群系、维度或者自定义的区域.</td>
   </tr>
 </table>
