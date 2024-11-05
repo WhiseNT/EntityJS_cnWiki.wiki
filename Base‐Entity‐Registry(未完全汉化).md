@@ -4,48 +4,48 @@
 
 ---
 
-## Builder类型🏗️
+## 构建器类型🏗️
 
 <table>
   <tr>
-    <td><strong>🔵 活实体Builder</strong></td>
+    <td><strong>🔵 LivingEntity构建器</strong></td>
     <td>创造拥有基础属性和行为的LivingEntity</td>
   </tr>
   <tr>
-    <td><strong>🚶 可寻路生物Builder</strong></td>
+    <td><strong>🚶 可寻路生物构建器</strong></td>
     <td>创造具有寻路和导航能力的mob</td>
   </tr>
   <tr>
-    <td><strong>🍼 动物Builder</strong></td>
+    <td><strong>🍼 动物构建器</strong></td>
     <td>创造类似于动物的mob,能够长大和繁殖.</td>
   </tr>
   <tr>
-    <td><strong>🐕 可驯服/中立生物Builder</strong></td>
+    <td><strong>🐕 可驯服/中立生物构建器</strong></td>
     <td>创造可驯服的动物或者中立生物.</td>
   </tr>
   <tr>
-    <td><strong>🏹 箭矢Builder</strong></td>
+    <td><strong>🏹 箭矢构建器</strong></td>
     <td>自定义具有独特效果和行为的箭矢.</td>
   </tr>
   <tr>
-    <td><strong>🚀 投射物Builder</strong></td>
+    <td><strong>🚀 投射物构建器</strong></td>
     <td>定义具有特定行为的自定义投射物</td>
   </tr>
   <tr>
-    <td><strong>🐟 水生动物Builder</strong></td>
+    <td><strong>🐟 水生动物构建器</strong></td>
     <td>创造拥有水生行为的水生动物</td>
   </tr>
   <tr>
-    <td><strong>🧱 非活实体Builder</strong></td>
+    <td><strong>🧱 非活实体构建器</strong></td>
     <td>创造拥有自定义属性的Non-Living Entity</td>
   </tr>
 </table>
 
-> *以后会有更多的builder...*
+> *以后会有更多的构建器...*
 
 ---
 
-## Builder脚本例 💻
+## 示例脚本 💻
 
 ```javascript
 // 实体创建例 (models/textures 要包括 'kubejs:wyrm', 'kubejs:sasuke', 'kubejs:arrow', 'kubejs:projectile')
@@ -175,7 +175,7 @@ StartupEvents.registry('entity_type', event => {
         })
         .aiStep(entity => {
             // 自定义Living Entity AI执行的逻辑
-            // 访问有关实体的信息
+            // 
             // 让之前注册的部件实体/hitbox使其与实体的y轴方向偏移1方块.
             entity.tickPart("head", 0, 1, 0)
         })
@@ -229,7 +229,7 @@ StartupEvents.registry('entity_type', event => {
             return 3; // 默认的无伤下落距离.
         })
         .myRidingOffset(entity => {
-            // 使用提供的有关实体的context来确定作为passebfer的乘骑偏移坐标
+            // Use information about the LivingEntity provided by the context.
             if (!entity.isBaby()) {
                 return 7; // 当实体不是baby时,增加乘骑偏移
             }
@@ -409,7 +409,7 @@ StartupEvents.registry('entity_type', event => {
         .invertedHealAndHarm(entity => {
             //亡灵生物用它来反转药水效果,例如瞬间恢复=瞬间伤害
             const blockAboveHasSky = entity.block.down.canSeeSky;
-            return blockAboveHasSky; // Return true if the block below has sky visibility
+            return blockAboveHasSky; // 如果脚下的方块能够看到天空,则返回true.
         })
         .isAffectedByFluids(entity => {
             // 定义实体是否受到流体影响
