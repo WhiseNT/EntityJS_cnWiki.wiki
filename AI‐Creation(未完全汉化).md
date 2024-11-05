@@ -1,6 +1,6 @@
-# AI Customization Events Overview 🤖
+# 自定义AI事件概述 🤖
 
-> The AI customization events in EntityJS allow you to add or remove goals from any existing Mob entity as well as modify any living entity's brain logic.
+> EntityJS的自定义AI事件允许你添加或者移除任何现有实体的Goal,以及修改任何LivingEntity的Brain逻辑.
 
 ---
 

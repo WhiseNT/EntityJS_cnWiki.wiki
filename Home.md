@@ -11,9 +11,9 @@
 
 ---
 
-## Key Features
+## 主要特点
 
-### 🔧 Dynamic Entity Registry
+### 🔧 动态实体注册
 
 <table>
   <tr>
@@ -21,91 +21,91 @@
     <td>使用JavaScript轻松地创建实体和自定义属性.</td>
   </tr>
   <tr>
-    <td>Behavior Definition</td>
-    <td>Customize how entities behave with fine-grained control.</td>
+    <td>定义行为</td>
+    <td>自定义实体行为并精细地控制.</td>
   </tr>
 </table>
 
 ---
 
-### 🎥 Geckolib-like Animations with LioLib
+### 🎥 通过LioLib实现的Geckolib-like动画
 
 <table>
   <tr>
-    <td>Advanced Animations</td>
-    <td>Smooth, lifelike animations using LioLib, a Geckolib 4 fork.</td>
+    <td>进阶动画</td>
+    <td>平滑动画, 使用LioLib制作更具有生命力的动画,LioLib是Geckolib 4的一个fork.</td>
   </tr>
   <tr>
-    <td>Animation Control</td>
-    <td>Define complex animation sequences for custom entities.</td>
+    <td>动画控制</td>
+    <td>为自定义实体定义复杂的动画序列.</td>
   </tr>
 </table>
 
 ---
 
-### 🛠️ Entity Modification
+### 🛠️ 实体修改
 
 <table>
   <tr>
-    <td>Direct Modification</td>
-    <td>Modify entities directly using the <code>EntityJSEvents.modifyEntity</code> event.</td>
+    <td>直接修改</td>
+    <td>直接使用<code>EntityJSEvents.modifyEntity</code>事件来修改实体.</td>
   </tr>
 </table>
 
 ---
 
-### 🌱 Spawn Control
+### 🌱 生成控制
 
 <table>
   <tr>
-    <td>Spawn Conditions</td>
-    <td>Specify precise conditions, rates, and locations for entity spawning.</td>
+    <td>生成条件</td>
+    <td>指定实体生成的精确条件、速率和位置.</td>
   </tr>
   <tr>
-    <td>Custom Spawn Logic</td>
-    <td>Control how entities spawn to suit specific gameplay scenarios.</td>
+    <td>自定义生成逻辑</td>
+    <td>控制实体如何生成来适应特定游戏场景.</td>
   </tr>
 </table>
 
 ---
 
-### 📊 Attribute Modification
+### 📊 属性修改
 
 <table>
   <tr>
-    <td>Entity Attribute Event</td>
-    <td>Fine-tune key attributes to balance entities in the game.</td>
+    <td>实体属性事件</td>
+    <td>微调关键的属性以平衡实体.</td>
   </tr>
 </table>
 
 ---
 
-### 🧠 Full AI Support
+### 🧠 完整AI支持
 
 <table>
   <tr>
-    <td>Comprehensive AI Behaviors</td>
-    <td>Access a wide range of AI behaviors and functions for entities.</td>
+    <td>全面的AI行为</td>
+    <td>可以访问实体AI的各种行为和函数</td>
   </tr>
   <tr>
-    <td>AI Modification</td>
-    <td>Modify/Add/Control existing entity AI.</td>
+    <td>AI修改</td>
+    <td>修改/添加/控制现有实体的AI.</td>
   </tr>
 </table>
 
 ---
 
-## Getting Started 🚀
+## 新手上路 🚀
 
 ```bash
-# Install EntityJS alongside KubeJS
-# Begin creating your custom entities and animations
-# Refer to the documentation for detailed instructions
+# 安装EntityJS和KubeJS
+# 开始创建自定义的实体和动画
+# 详细的说明可以查询本文档
 ```
 
 ---
 
-## Community 🌍
+## 社区 🌍
 
-> Join the official KubeJS [Discord](https://discord.gg/lat) community to connect with other users, share your creations, and get help with any questions or issues while using EntityJS.
+> 加入官方 KubeJS [Discord](https://discord.gg/lat)频道来与其他用户建立联系,分享你的成果,并且向他人寻求有关EntityJS的帮助或是提出issue.
 

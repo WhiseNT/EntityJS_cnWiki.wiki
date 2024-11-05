@@ -1,16 +1,16 @@
-# Modifying and Overriding Methods in Minecraft Entities🔄
+# 修改或覆写MC实体的方法🔄
 
 <table>
   <tr>
     <td>
-      In this guide, we'll explore how to modify and override methods of Minecraft entities using EntityJS. It's important to understand the limitations and scopes of these modifications, particularly when dealing with entities that have overridden methods in their subclasses.
+      在本指南中,将讨论如何使用EntityJS修改或者覆写MC实体的方法,了解这些修改的限制和范围非常重要,特别是在处理在其子类中覆写了方法的实体时.
     </td>
   </tr>
 </table>
 
 ---
 
-## Understanding Method Overrides💡
+## 理解方法覆写💡
 
 <table>
   <tr>
@@ -31,7 +31,7 @@
 
 ---
 
-## Example Script
+## 示例脚本
 
 ```javascript
 //Startup Event

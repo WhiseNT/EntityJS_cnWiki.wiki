@@ -1,4 +1,4 @@
-# **Adding a Simple Animation Controller** 🎥
+# **添加简单的动画控制器** 🎥
 
 > 要将动画绑定在实体上,需要一个动画控制器.本节将介绍如何添加一个基本的控制器用于管理"wyrm"实体的动画
 ```javascript

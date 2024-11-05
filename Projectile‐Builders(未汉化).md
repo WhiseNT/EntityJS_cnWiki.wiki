@@ -1,4 +1,4 @@
-# **Projectile Builder Overview** 🚀
+# **投射物Builder概述** 🚀
 
 > The **Projectile Builder** in EntityJS allows you to create custom projectiles, offering flexibility in defining ranged attacks or environmental effects within Minecraft. This builder enables you to configure various attributes and behaviors for your projectiles.
 

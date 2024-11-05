@@ -1,51 +1,51 @@
-# **Entity Registration Overview** 🛠️
+# **实体注册概述** 🛠️
 
 > Entity registration allows you to dynamically define and customize entities using several types of builders. Each builder type provides specific functionalities to help you shape unique entity behaviors.
 
 ---
 
-## Builder Types 🏗️
+## Builder类型🏗️
 
 <table>
   <tr>
-    <td><strong>🔵 LivingEntity Builder</strong></td>
+    <td><strong>🔵 活实体Builder</strong></td>
     <td>创造拥有基础属性和行为的LivingEntity</td>
   </tr>
   <tr>
-    <td><strong>🚶 PathfinderMob Builder</strong></td>
+    <td><strong>🚶 可寻路生物Builder</strong></td>
     <td>创造具有寻路和导航能力的mob</td>
   </tr>
   <tr>
-    <td><strong>🍼 AgeableMob Builder</strong></td>
+    <td><strong>🍼 动物Builder</strong></td>
     <td>创造类似于动物的mob,能够长大和繁殖.</td>
   </tr>
   <tr>
-    <td><strong>🐕 TamableMob Builder</strong></td>
+    <td><strong>🐕 可驯服/中立生物Builder</strong></td>
     <td>创造可驯服的动物或者中立生物.</td>
   </tr>
   <tr>
-    <td><strong>🏹 Arrow Builder</strong></td>
+    <td><strong>🏹 箭矢Builder</strong></td>
     <td>自定义具有独特效果和行为的箭矢.</td>
   </tr>
   <tr>
-    <td><strong>🚀 Projectile Builder</strong></td>
+    <td><strong>🚀 投射物Builder</strong></td>
     <td>定义具有特定行为的自定义投射物</td>
   </tr>
   <tr>
-    <td><strong>🐟 Water Entity Builder</strong></td>
+    <td><strong>🐟 水生动物Builder</strong></td>
     <td>创造拥有水生行为的水生动物</td>
   </tr>
   <tr>
-    <td><strong>🧱 Non-Living Entity Builder</strong></td>
+    <td><strong>🧱 非活实体Builder</strong></td>
     <td>创造拥有自定义属性的Non-Living Entity</td>
   </tr>
 </table>
 
-> *More builders coming soon...*
+> *以后会有更多的builder...*
 
 ---
 
-## Builder Script Example 💻
+## Builder脚本例 💻
 
 ```javascript
 // 实体创建例 (models/textures 要包括 'kubejs:wyrm', 'kubejs:sasuke', 'kubejs:arrow', 'kubejs:projectile')
@@ -63,7 +63,7 @@ StartupEvents.registry('entity_type', event => {
 ```
 
 下例包含了*大多数*可用的方法
-## **Full TamableMob Entity Example**
+## **完整的可驯服/中立生物例**
 <details>
 <summary>Full Animal Entity Example Usage 1.19.2</summary>
 
