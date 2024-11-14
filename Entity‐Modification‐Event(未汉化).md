@@ -10,21 +10,21 @@
 
 ---
 
-## 理解方法覆写💡
+## 理解方法的覆写💡
 
 <table>
   <tr>
     <td>
-      Minecraft entities have various methods controlling their behavior, sounds, and interactions. Many of these can be overridden using the `EntityJSEvents.modifyEntity` event, but in some cases, subclass implementations may prevent certain methods from being modified.
+      有非常多的方法来控制Minecraft实体的行为,声音,和互动.其中的大多数可以用`EntityJSEvents.modifyEntity`进行覆写,但是在一些情况下, subclass implementations可能会阻止某些方法被更改.
     </td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td><strong>Example:</strong></td>
+    <td><strong>例:</strong></td>
     <td>
-      You can generally modify the `.setHurtSound()` method for most entities, but for entities like zombies, you cannot override the `getHurtSound()` method because it is already overridden in their subclass.
+      你通常可以使用`.setHurtSound()`方法来修改大部分实体,但是对于例如僵尸的实体,你不能覆写其`getHurtSound()`方法因为它已经被它的subclass所覆写.
     </td>
   </tr>
 </table>
@@ -37,9 +37,9 @@
 //Startup Event
 EntityJSEvents.modifyEntity(event => {
     event.modify("minecraft:zombie", modifyBuilder => {
-        // Since zombies extend the PathfinderMob class, a ModifyPathfinderMobBuilder will be provided
+        // 因为僵尸扩增了PathfinderMob类,所以提供了ModifyPathfinderMobBuilder
         modifyBuilder.onRemovedFromWorld(entity => {
-            // Code to execute when the zombie is removed from the world
+            //此处写僵尸从世界中被移除时触发的代码
         });
     });
 });
@@ -48,27 +48,27 @@ EntityJSEvents.modifyEntity(event => {
 <table>
   <tr>
     <td>
-      This example demonstrates how to modify the behavior of a Minecraft zombie using the `EntityJSEvents.modifyEntity` event. In this case, a custom action is triggered when the zombie is removed from the world.
+	  这是使用`EntityJSEvents.modifyEntity`事件来修改Minecraft僵尸的案例.在这种情况下,僵尸将会在世界中被移除时触发自定义的脚本
     </td>
   </tr>
 </table>
 
 ---
 
-## Key Takeaways
+## 关键要点
 
 <table>
   <tr>
     <td>
-      - You can modify most entity methods using `EntityJSEvents.modifyEntity`, but some methods in subclasses, like `getHurtSound()` in zombies, cannot be overridden.<br>
-      - Focus on modifying methods that are not already overridden in the subclass for entities like zombies.
+      - 你可以使用`EntityJSEvents.modifyEntity`修改大部分实体,但其子类中的部分方法,例如僵尸的`getHurtSound()`,无法被覆写.<br>
+      - 请关注与僵尸等实体的子类中未已被覆写的方法.
     </td>
   </tr>
 </table>
 
 
 <details>
-<summary>Full Code Example 1.19-1.20</summary>
+<summary>完整代码示例 1.19-1.20</summary>
 
 ```javascript
 EntityJSEvents.modifyEntity(event => {
@@ -123,7 +123,7 @@ EntityJSEvents.modifyEntity(event => {
 			})
 
 			/**
-			 * LivingEntity Overrides available for living entities
+			 * 覆写LivingEntity部分,对livingEntity有效
 			 */
 			.setWaterSlowDown(0.6)
 			.setSoundVolume(0.5)
@@ -204,19 +204,19 @@ EntityJSEvents.modifyEntity(event => {
 			})
 			.onHurtTarget(context => {
 				const { entity, targetEntity } = context;
-				//Execute code when the target is hurt
+				//当目标受伤时执行代码
 			})
 			.tickDeath(entity => {})
 			.travel(context => {
 				const { entity, vec3 } = context;
-				// Use the vec3 and entity to determine the travel logic of the entity
+				// 使用vec3和entity来确定实体的travel逻辑.
 			})
 			.mobType('undead')
 			.positionRider(context => {
 				const { entity, passenger, moveFunction } = context;
 			})
 			/**
-			* Mob Overrides for entities extending from Mob class
+			* 覆写实体从Mob类扩展来的部分内容
 			*/
 			.mobInteract(context => {
 				if (context.player.isShiftKeyDown()) return;
@@ -471,9 +471,9 @@ EntityJSEvents.modifyEntity(event => {
 
 ---
 
-## Methods by Builder Type
+## 按Builder类型列出的方法
 
-### ModifyEntityBuilder Methods
+### ModifyEntityBuilder 方法
 
 <table>
   <tr>
@@ -524,7 +524,7 @@ EntityJSEvents.modifyEntity(event => {
 
 ---
 
-### ModifyLivingEntityBuilder Methods
+### ModifyLivingEntityBuilder 方法
 
 <table>
   <tr>
@@ -588,7 +588,7 @@ EntityJSEvents.modifyEntity(event => {
 
 ---
 
-### ModifyMobBuilder Methods
+### ModifyMobBuilder 方法
 
 <table>
   <tr>
@@ -621,7 +621,7 @@ EntityJSEvents.modifyEntity(event => {
 
 ---
 
-### ModifyPathfinderMobBuilder Methods
+### ModifyPathfinderMobBuilder 方法
 
 <table>
   <tr>
@@ -635,7 +635,7 @@ EntityJSEvents.modifyEntity(event => {
 
 ---
 
-# Methods Exclusive to Forge
+# Forge特有的方法
 
 <table>
   <tr>
