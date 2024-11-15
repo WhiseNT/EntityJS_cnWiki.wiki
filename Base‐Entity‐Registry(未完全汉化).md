@@ -656,7 +656,7 @@ StartupEvents.registry('entity_type', event => {
             console.log(context.effect.descriptionId)
         })
         .onEnterCombat(entity => {
-            // Log a message when the entity enters combat
+            // 当实体进入战斗时,打印一条消息
             console.log(`${entity} just entered combat`)
         })
         .onEquipItem(context => {
@@ -1147,154 +1147,154 @@ StartupEvents.registry('entity_type', event => {
         })
 	.tamableFoodPredicate(context => {
 	    const { entity, item } = context
-	    return item.id == 'minecraft:carrot' // Return true if the player's current itemstack will tame the mob.
+	    return item.id == 'minecraft:carrot' // 如果玩家当前的物品将驯服mob,则返回true
 	})
         .isFoodPredicate(context => {
-            // Custom logic to determine if the entity item stack is considered as food.
+            // 自定义逻辑,用于确定该物品是否被视为食物.
             // Access information about the item stack using the provided context.
-            const itemStack = context.item; // Get the item stack from the context
+            const itemStack = context.item; // 从context中获取物品
 
-            // Example condition: Check if the item stack is edible
+            // 例如:检查该物品是否可被食用
             return itemStack.isEdible();
         })
         .isFreezing(entity => {
-            // Define the conditions for the entity to start freezing
+            // 定义实体开始冻结的条件
             // Use information about the LivingEntity provided by the context.
-            // Start freezing the entity if they're in the taiga biome and can freeze.
-            return entity.getLevel().getBiome(entity.block.pos) == 'minecraft:taiga' && entity.canFreeze();
+            // 如果实体在泰加林生物群落中并且可以冻结，则开始冻结实体。
+            return entity.level.getBiome(entity.block.pos) == 'minecraft:taiga' && entity.canFreeze();
         })
         .isImmobile(entity => {
-            // Define logic to determine whether the entity is immobile
+            // 定义逻辑以确定实体是否无法移动
             // Use information about the LivingEntity provided by the context.
-            return entity.isSleeping(); // Example: Entity is immobile if sleeping
+            return entity.isSleeping(); // 例如:如果实体在睡觉,则无法被移动
         })
         .isInvulnerableTo(context => {
-            // Define conditions for the entity to be invulnerable to the specific type of damage
+            // 定义实体不受特定类型伤害的条件
             // Use information about the DamageContext provided by the context.
 
-            // Example condition: Entity is invulnerable to magic damage
-            return context.damageSource.getType() == 'magic';
+            // 示例条件:实体不会受到魔法伤害
+            return context.damageSource.isMagic();
         })
         .isSensitiveToWater(entity => {
-            // Define conditions to check if the entity is in a "Cold Ocean" biome and sensitive to water
+            // 定义条件以检查实体是否位于"Cold Ocean"生物群系中并对水敏感
             // Use information about the LivingEntity provided by the context.
 
-            // Example condition: Check if the biome ID corresponds to a "Cold Ocean" biome
-            return entity.getLevel().getBiome(entity.block.pos).is('minecraft:cold_ocean')
+            // 示例条件:检查生物所在的生物群系是否等于"Cold Ocean"
+            return entity.level.getBiome(entity.block.pos).is('minecraft:cold_ocean')
         })
         .isSleeping(entity => {
-            // Check if the entity has a sleeping position
+            // 检查实体是否在睡觉
             // Use information about the LivingEntity provided by the context.
-            //Mimics how vanilla does the isSleeping() method.
+            //模仿原版去执行isSleeping()方法
             return entity.getSleepingPos().isPresent();
         })
         .mayInteract(context => {
-            // Define conditions for the entity to be allowed to interact with the world
+            //定义允许实体与世界交互的条件
             // Use information about the MayInteractContext provided by the context.
             return context.entity.getTags().contains('canInteractWithWorld')
         })
         .meleeAttackRangeSqr(entity => {
-            // Define custom logic to calculate the squared melee attack range based on the provided entity.
-            // For example, you can calculate based on the size or type of the entity.
+            // 定义自定义的逻辑,根据提供的实体计算近战攻击范围来计算攻击的面积
+            // 例如你可以根据实体的大小活着类型来计算
             const size = entity.boundingBox.size;
-            const range = size * size; // Adjust this calculation based on your requirements
+            const range = size * size; // 根据要求调整此计算
             return range;
         })
         .nextStep(entity => {
-            // Define custom logic to calculate the next step distance based on the provided entity.
-            const movementSpeed = entity.getTotalMovementSpeed(); // Get the entity's movement speed
-            //If the entity is not an animal return default vanilla behavior
+            // 定义自定义逻辑,根据提供的实体计算下一步
+            const movementSpeed = entity.getTotalMovementSpeed(); // 获取实体的行动速度
+            //如果实体不是动物,则返回默认的原版行为
             if (!entity.animal) return entity.moveDist + 1;
-            const behaviorFactor = entity.isAggressive() ? 1.5 : 1; // Adjust the step distance based on behavior
-            // Calculate the next step distance based on movement speed, size, and behavior
+            const behaviorFactor = entity.isAggressive() ? 1.5 : 1; // 根据行为调整步长
+            // 根据移动速度、大小和行为计算下一步距离
             const nextStepDistance = movementSpeed * behaviorFactor;
             return nextStepDistance;
         })
         .onClimbable(entity => {
-            const blockBelow = entity.block.down; // Get the block below the entity
-            // Check if the block below the entity is climbable (e.g., a ladder, vine, or scaffold)
+            const blockBelow = entity.block.down; // 获取实体脚下的方块
+            // 检查方块是否能攀爬(例如梯子和藤蔓)
             const isClimbableBlock = blockBelow.hasTag('minecraft:my_climbeable_block_tag');
 
-            // Check if the entity is currently moving upwards (which might indicate climbing)
+            // 检查实体是否在向上移动(正在爬升)
             const isMovingUpwards = entity.motionY > 0;
 
-            // Return true if the entity is on a climbable surface and moving upwards
+            // 如果实体位于可爬方块上且正在向上移动,返回true
             return isClimbableBlock && isMovingUpwards;
         })
         .removeWhenFarAway(context => {
             // Get information from the context
             const { distanceToClosestPlayer } = context;
-            // Return true if the entity is far away from the closest player and should be removed
-            //Fine tune removal logic
+            // 如果离实体最近的玩家很远,要删除实体,则返回true
+            //微调删除逻辑
             return distanceToClosestPlayer > 64;
         })
         .scale(entity => {
-            // Define logic to calculate the custom scale for the entity
-            // For example, you can scale the entity based on its size or other properties
+            // 定义逻辑以计算实体的自定义比例
+            // 例如可以根据实体的大小或者其他属性来缩放实体
             return entity.isBaby() ? 0.5 : 1;
         })
         .setStandingEyeHeight(context => {
-            // Define logic to calculate and return the standing eye height for the entity
+            // 定义逻辑以计算并返回实体的站立高度
             // Use information about the EntityPoseDimensionsContext provided by the context
-            const entity = context.entity; // Get the entity from the context
-            const pose = context.pose; // Get the entity pose from the context
+            const entity = context.entity; // 从context中获取实体
+            const pose = context.pose; // 从context中获取实体的姿势
 
-            // Define default standing eye height
-            let standingEyeHeight = 1.8; // Default human-like standing eye height
+            // 定义默认的实体站立眼高
+            let standingEyeHeight = 1.8; // 默认的类人生物站立眼高
 
-            // Adjust standing eye height based on entity pose if needed
+            // 如果需要，根据实体姿势调整眼高
             if (pose === 'crouching') {
-                standingEyeHeight = 1.5; // Adjust standing eye height for crouching pose
+                standingEyeHeight = 1.5; // 潜行时调整眼高
             }
 
-            // Return the calculated standing eye height
+            // 返回计算出的站立眼高
             return standingEyeHeight;
         })
         .shouldDropExperience(entity => {
-            // Define conditions to check if the entity should drop experience upon death
+            // 定义条件，检查实体是否应该在死亡后掉落经验
             // Use information about the LivingEntity provided by the context.
-            return entity.block.down.id == 'minecraft:grass_block'// Only drop experience if the entity dies on grass
+            return entity.block.down.id == 'minecraft:grass_block'// 只有在实体在草方块上时死亡才会掉落经验
         })
         .shouldDropLoot(entity => {
-            // Define logic to determine whether the entity should drop loot
+            // 定义逻辑以确定实体是否应该掉落战利品
             // Use information about the LivingEntity provided by the context.
-            return !entity.isBaby(); //Only drop loot if they're an adult
+            return !entity.isBaby(); //只有当实体不是baby时会掉落战利品
         })
         .showVehicleHealth(entity => {
-            // Determine whether to show the vehicle health for the living entity
-            // Return true to show the vehicle health, false otherwise
-            return !entity.isFallFlying(); //Only show vehicle's health to the player if the vehicle is fall flying
+            // 确定是否显示Living-Entity的坐骑的血量
+            // 返回true表示显示,反之则为false
+            return !entity.isFallFlying(); //只有在载具跌落时显示.
         })
         .visibilityPercent(context => {
-            // Define logic to calculate and return the visibility percentage for the targetEntity
+            // 定义逻辑以计算并返回targetEntity被看到次数的百分比
             // Use information about the Entity provided by the context.
-            // Our mob is less 'seen' by other mobs in the plains biome by 20%.
+            // 我们的mob在平原被其他mob"看到"的次数减少了20%
             return context.lookingEntity.age > 0 ? 0.8 : 1
         })
         .walkTargetValue(context => {
-            const { levelReader, pos } = context; // Destructure context for easier access
+            const { levelReader, pos } = context; // 解构context来访问
 
-            // Get the block state below the given position
+            // 获取给定位置下面方块的状态
             const blockBelow = levelReader.getBlockState(pos.below());
 
-            // Adjust walk target value based on the block below, is usually Grass Block in Vanilla
+            // 根据脚下的方块调整行走目标值,通常的是原版的草方块
             return blockBelow.is(Blocks.AZALEA_LEAVES) ? 10 : levelReader.getPathfindingCostFromLightLevels(pos);
         })
         .canCollideWith(context => {
-            return true //Some Boolean value determining whether the entity may collid with another
+            return true //确定实体是否能和另一个实体相互碰撞的布尔值
         })
 
         /**
-         * All methods below return void meaning they don't require a set return value to function.
-         * These mostly are similar to KubeJS' normal events where you may do things on certain events your entities call!
+         * 下面的所有方法都返回void，这意味着它们不需要设置返回值才能运行.
+         * 这些大多类似于KubeJS的正常事件，你可以对实体调用的某些事件执行操作！
          */
 
         .tickLeash(context => {
             const { player, entity } = context
             if (player != undefined && player.isDiscrete()) {
-                // Give the player a diamond
+                // 给玩家一颗钻石
                 player.give(Item.of('minecraft:diamond'));
-                // Print a message indicating the diamond was given
+                // 打印一条信息用于表示钻石已经给予
                 console.log(`Gave ${player.getName()} a diamond for sneaking while leashing ${entity.type}.`);
             }
         })
@@ -1303,122 +1303,118 @@ StartupEvents.registry('entity_type', event => {
             console.log('ticked every 100 ticks')
         })
         .lavaHurt(entity => {
-            // Heal the entity by 20 health points
+            // 治疗实体20血
             entity.heal(20);
         })
         .doAutoAttackOnTouch(context => {
-            // Attack the target entity with a damage value of 1
+            // 以1的伤害值攻击目标实体
             context.target.attack(1);
         })
         .ate(entity => {
-            // Log a message when the entity eats something
+            // 当实体吃食物时打印一条消息.
             console.log(`${entity.type} just ate!`)
         })
         .dropCustomDeathLoot(context => {
-            // Drop custom loot (iron ingot) when the entity dies with a looting multiplier of 2
+            // 当实体死亡，抢夺等级为2时，掉落自定义战利品(铁定)
             if (context.lootingMultiplier == 2) context.entity.block.popItemFromFace('minecraft:iron_ingot', 'up')
         })
         .eat(context => {
-            // Heal the entity when it eats something
+            // 当实体吃东西时治疗实体
             context.entity.heal(20)
         })
         .lerpTo(context => {
             const { x, y, z, yaw, pitch, entity, delta } = context;
-            // Set the entity's position directly to the target position if the entity is freezing
+            // 当实体冻结时,将实体的位置直接设置成目标位置
             if (entity.isFreezing()) entity.setPosition(x, y, z);
         })
         .onAddedToWorld(entity => {
-            // Teleport the entity slightly above its current position when added to the world
-            let namespace = entity.getLevel().dimension.namespace
-            let path = entity.getLevel().dimension.path
-            entity.teleportTo(`${namespace}:${path}`, entity.x, entity.y + 1, entity.z, 1, 1)
+            // 如果实体被冻结,则将实体的位置直接设置成目标位置
+            entity.teleportTo(entity.level.dimension, entity.x, entity.y + 1, entity.z, 1, 1)
         })
         .onBlockedByShield(context => {
             const {entity, target} = context
-            // Log a message when the target is blocked by a shield
+            // 当目标被盾牌挡住时,打印一条信息
             console.log(`${target} Get blocked!`)
         })
         .onClientRemoval(entity => {
-            // Log a message when the entity is removed on the client side
+            // 在客户端删除实体时打印信息
             console.log(`${entity} was removed on the client`)
         })
         .onDeath(context => {
-            // Place a diamond ore block below the entity when it dies
+            // 当实体死亡时,将钻石矿放置在实体的脚下
             context.entity.block.down.set('minecraft:diamond_ore')
         })
         .onDecreaseAirSupply(entity => {
-            if (entity.age % 20 != 0) return
-            // Log the entity's remaining air supply when it decreases
+            // 当实体的氧气条减少时，打印一条信息
             console.log(entity.airSupply)
         })
         .onEffectAdded(context => {
-            // Log the description ID of an added effect
+            // 打印添加效果的描述ID
             console.log(context.effect.descriptionId)
         })
         .onEffectRemoved(context => {
-            // Log the description ID of a removed effect
+            // 打印已删除效果的描述ID
             console.log(context.effect.descriptionId)
         })
         .onEnterCombat(entity => {
-            // Log a message when the entity enters combat
+            // 当实体进入战斗时,打印一条消息
             console.log(`${entity} just entered combat`)
         })
         .onEquipItem(context => {
-            // Log the ID of the item being equipped by the entity
+            // 打印实体所拥有的物品的id
             if (context.entity.age % 100 != 0) return
             console.log(context.currentStack.id)
         })
         .onFlap(entity => {
-            // Place a gold ore block below the entity when it flaps
+            // 在实体翻转时,在实体脚下放置一个金矿.
             entity.block.down.set('minecraft:gold_ore')
         })
         .onHurt(context => {
-            // Log the amount of damage received by the entity
+            // 打印实体受到的伤害
             console.log(context.damageAmount)
         })
         .onIncreaseAirSupply(entity => {
-            if (entity.age % 20 != 0) return
-            // Log a message when the entity's air supply increases
+            // 当实体的氧气条增加时打印一条信息
             console.log(`${entity} increasing air`)
         })
         .onItemPickup(context => {
-            // Log the ID of the item picked up by the entity
+            // 当实体捡起物品时打印一条信息
             console.log(context.itemEntity.id)
         })
         .onLeaveCombat(entity => {
-            // Log a message when the entity leaves combat
+            // 当实体离开战斗时打印一条信息
             console.log(`${entity} just left combat!`)
         })
         .onLivingFall(context => {
-            // Log a message when the entity falls
+            // 当实体倒下时打印一条信息
             console.log(`${context.entity} just fell ${context.distance} blocks!`)
         })
         .onLivingHeal(context => {
-            // Log a message when the entity heals
+            // 当实体治疗时打印一条信息
             console.log(`${context.entity} just gained ${context.healAmount} health!`)
         })
         .onLivingJump(entity => {
-            // Log a message when the entity jumps
+            // 当实体跳跃时打印一条信息
             console.log(`${entity} just jumped!`)
         })
         .onRemovedFromWorld(entity => {
-            // Log a message when the entity is removed from the world
+            // 当实体被移除出世界时打印一条信息
             console.log(`${entity} was just removed from the world!`)
         })
         .onSpawnChildFromBreeding(context => {
-            // Log a message when the entity breeds with another entity
+            // 当实体与另一个实体进行繁殖时打印一条信息
             console.log(`${context.entity} mated with ${context.mate}! *blush*`)
         })
         .onSprint(entity => {
-            // Log a message when the entity starts sprinting
+            // 当实体在疾跑时打印一条信息
             console.log(`${entity} is sprinting!`)
         })
         .onStartSleeping(context => {
-            // Log a message when the entity starts sleeping at a specific position
+            // 当实体在睡觉时打印一条信息
             console.log(`Sleeping at ${context.blockPos}`)
         })
 	.onStopRiding(entity => {
-	    // Drop a diamond above the entity when it stops riding
+	    // 当实体停止乘骑时,在上方放置一颗钻石
 	    if (!entity.isPassenger()) return
 	    entity.block.popItemFromFace('minecraft:diamond', 'up')
 	})
@@ -1990,98 +1986,98 @@ StartupEvents.registry('entity_type', event => {
 			context.entity.heal(20)
 		})
 		.lerpTo(context => {
-			const { x, y, z, yaw, pitch, entity, delta } = context;
-			// Set the entity's position directly to the target position if the entity is freezing
-			if (entity.isFreezing()) entity.setPosition(x, y, z);
-		})
-		.onAddedToWorld(entity => {
-			// Teleport the entity slightly above its current position when added to the world
-			let namespace = entity.getLevel().dimension.namespace
-			let path = entity.getLevel().dimension.path
-			entity.teleportTo(`${namespace}:${path}`, entity.x, entity.y + 1, entity.z, 1, 1)
-		})
-		.onBlockedByShield(context => {
-			const { entity, target } = context
-			// Log a message when the target is blocked by a shield
-			console.log(`${target} Get blocked!`)
-		})
-		.onClientRemoval(entity => {
-			// Log a message when the entity is removed on the client side
-			console.log(`${entity} was removed on the client`)
-		})
-		.onDeath(context => {
-			// Place a diamond ore block below the entity when it dies
-			context.entity.block.down.set('minecraft:diamond_ore')
-		})
-		.onDecreaseAirSupply(entity => {
-			if (entity.age % 20 != 0) return
-			// Log the entity's remaining air supply when it decreases
-		})
-		.onEffectAdded(context => {
-			// Log the description ID of an added effect
-			console.log(context.effect.descriptionId)
-		})
-		.onEffectRemoved(context => {
-			// Log the description ID of a removed effect
-			console.log(context.effect.descriptionId)
-		})
+            const { x, y, z, yaw, pitch, entity, delta } = context;
+            // 当实体冻结时,将实体的位置直接设置成目标位置
+            if (entity.isFreezing()) entity.setPosition(x, y, z);
+        })
+        .onAddedToWorld(entity => {
+            // 如果实体被冻结,则将实体的位置直接设置成目标位置
+            entity.teleportTo(entity.level.dimension, entity.x, entity.y + 1, entity.z, 1, 1)
+        })
+        .onBlockedByShield(context => {
+            const {entity, target} = context
+            // 当目标被盾牌挡住时,打印一条信息
+            console.log(`${target} Get blocked!`)
+        })
+        .onClientRemoval(entity => {
+            // 在客户端删除实体时打印信息
+            console.log(`${entity} was removed on the client`)
+        })
+        .onDeath(context => {
+            // 当实体死亡时,将钻石矿放置在实体的脚下
+            context.entity.block.down.set('minecraft:diamond_ore')
+        })
+        .onDecreaseAirSupply(entity => {
+            // 当实体的氧气条减少时，打印一条信息
+            console.log(entity.airSupply)
+        })
+        .onEffectAdded(context => {
+            // 打印添加效果的描述ID
+            console.log(context.effect.descriptionId)
+        })
+        .onEffectRemoved(context => {
+            // 打印已删除效果的描述ID
+            console.log(context.effect.descriptionId)
+        })
 		.onEnterCombat(entity => {
-			// Log a message when the entity enters combat
+			// 当实体进入战斗时,打印一条消息
 			console.log(`${entity} just entered combat`)
 		})
 		.onEquipItem(context => {
-			// Log the ID of the item being equipped by the entity
+			// 打印实体所拥有的物品的id
 			if (context.entity.age % 100 != 0) return
 			console.log(context.currentStack.id)
 		})
 		.onFlap(entity => {
-			// Place a gold ore block below the entity when it flaps
-			entity.block.down.set('minecraft:gold_ore')
-		})
-		.onHurt(context => {
-			// Log the amount of damage received by the entity
-			console.log(context.damageAmount)
-		})
-		.onIncreaseAirSupply(entity => {
-		})
-		.onItemPickup(context => {
-			// Log the ID of the item picked up by the entity
-			console.log(context.itemEntity.id)
-		})
-		.onLeaveCombat(entity => {
-			// Log a message when the entity leaves combat
-			console.log(`${entity} just left combat!`)
-		})
-		.onLivingFall(context => {
-			// Log a message when the entity falls
-			console.log(`${context.entity} just fell ${context.distance} blocks!`)
-		})
-		.onLivingHeal(context => {
-			// Log a message when the entity heals
-			console.log(`${context.entity} just gained ${context.healAmount} health!`)
-		})
+            // 在实体翻转时,在实体脚下放置一个金矿.
+            entity.block.down.set('minecraft:gold_ore')
+        })
+        .onHurt(context => {
+            // 打印实体受到的伤害
+            console.log(context.damageAmount)
+        })
+        .onIncreaseAirSupply(entity => {
+            // 当实体的氧气条增加时打印一条信息
+            console.log(`${entity} increasing air`)
+        })
+        .onItemPickup(context => {
+            // 当实体捡起物品时打印一条信息
+            console.log(context.itemEntity.id)
+        })
+        .onLeaveCombat(entity => {
+            // 当实体离开战斗时打印一条信息
+            console.log(`${entity} just left combat!`)
+        })
+        .onLivingFall(context => {
+            // 当实体倒下时打印一条信息
+            console.log(`${context.entity} just fell ${context.distance} blocks!`)
+        })
+        .onLivingHeal(context => {
+            // 当实体治疗时打印一条信息
+            console.log(`${context.entity} just gained ${context.healAmount} health!`)
+        })
 		.onLivingJump(entity => {
-			// Log a message when the entity jumps
+			// 当实体跳跃时打印一条信息
 			console.log(`${entity} just jumped!`)
 		})
 		.onRemovedFromWorld(entity => {
-			// Log a message when the entity is removed from the world
+			// 当实体被移除出世界时打印一条信息
 			console.log(`${entity} was just removed from the world!`)
 		})
 		.onSpawnChildFromBreeding(context => {
-			// Log a message when the entity breeds with another entity
+			// 当实体与另一个实体进行繁殖时打印一条信息
 			console.log(`${context.entity} mated with ${context.mate}! *blush*`)
 		})
 		.onSprint(entity => {
-			// Log a message when the entity starts sprinting
+			// 当实体在疾跑时打印一条信息
 			console.log(`${entity} is sprinting!`)
 		})
 		.onStartSleeping(context => {
-			// Log a message when the entity starts sleeping at a specific position
+			// 当实体在睡觉时打印一条信息
 			console.log(`Sleeping at ${context.blockPos}`)
 		})
 		.onStopRiding(entity => {
-			// Drop a diamond above the entity when it stops riding
+			// 当实体停止乘骑时,在上方放置一颗钻石
 			if (!entity.isPassenger()) return
 			entity.block.popItemFromFace('minecraft:diamond', 'up')
 		})
